@@ -1,0 +1,39 @@
+{
+  "name": "vibecode",
+  "version": "1.0.0",
+  "description": "VibeCode - AI coding studio for Windows",
+  "main": "src/main.js",
+  "author": "smerk3r",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis",
+    "dist:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "ru.vibe.vibecode",
+    "productName": "VibeCode",
+    "directories": { "output": "dist", "buildResources": "assets" },
+    "files": ["src/**/*", "package.json"],
+    "win": {
+      "target": ["nsis"],
+      "icon": "assets/icon.ico",
+      "artifactName": "VibeCode-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "VibeCode",
+      "uninstallDisplayName": "VibeCode",
+      "deleteAppDataOnUninstall": false,
+      "displayLanguageSelector": true
+    }
+  }
+}
