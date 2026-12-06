@@ -10,7 +10,7 @@
 - Attach source files as context
 - Copy code and export conversations
 - Windows installer and Programs & Features uninstaller
-- A short VibeCode thank-you screen when uninstalling
+- Animated thank-you screen before uninstall when started from the app; the Windows uninstaller also has branded welcome and farewell pages
 
 ## Safety
 VibeCode is intended for legitimate software development, learning, debugging, and defensive security. It must not be used to create malware, steal credentials, evade security tools, or cheat in online games.
@@ -31,7 +31,7 @@ npm start
 npm run dist:win
 ```
 
-The installer is written to `dist/`.
+The installer is written to `dist/`. GitHub Actions also builds it on pushes to `main`; download the generated `VibeCode-Windows-Setup` artifact from the Actions run.
 
 ## AI provider setup
 Open **Settings** in VibeCode. Choose an OpenAI-compatible provider and enter its base URL, model, and API key, or choose Ollama and enter the local Ollama URL and model. API keys are stored using Electron's OS-backed `safeStorage` when available. No provider credentials are included in this repository.
