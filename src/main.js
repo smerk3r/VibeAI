@@ -41,7 +41,7 @@ function createWindow() {
     backgroundColor: "#0c0b12",
     title: "VibeCode",
     autoHideMenuBar: true,
-    icon: path.join(__dirname, "../assets/icon.png"),
+    icon: path.join(__dirname, "../assets/icon.ico"),
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
       contextIsolation: true, nodeIntegration: false, sandbox: true
@@ -100,6 +100,12 @@ app.whenReady().then(() => {
     if (!response.ok) throw new Error(data.error?.message || data.message || "Ошибка AI-провайдера: " + response.status);
     return { content: data.choices?.[0]?.message?.content || "Модель вернула пустой ответ." };
   });
+  ipcMain.handle("app:launchUninstaller", async () => {
+    const uninstallPath = path.join(path.dirname(process.execPath), "Uninstall VibeCode.exe");
+    const error = await shell.openPath(uninstallPath);
+    if (error) throw new Error(error);
+    return true;
+  });
   ipcMain.handle("app:uninstall", async () => {
     const { response } = await dialog.showMessageBox(mainWindow, {
       type: "warning", buttons: ["Отмена", "Продолжить"], defaultId: 0, cancelId: 0,
@@ -107,7 +113,7 @@ app.whenReady().then(() => {
       detail: "Перед запуском деинсталлятора появится финальный экран благодарности."
     });
     if (response !== 1) return false;
-    return shell.openPath(path.join(path.dirname(process.execPath), "Uninstall VibeCode.exe")).then(() => true);
+    return true;
   });
   createWindow();
   app.on("activate", () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
