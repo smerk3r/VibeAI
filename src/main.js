@@ -80,7 +80,7 @@ app.whenReady().then(() => {
     const system = "You are VibeCode, a careful coding assistant. Help with legitimate programming, debugging, learning, app development, and defensive security. Do not provide malware, credential theft, destructive code, stealth/evasion, or cheating tools for online games. When a request is unsafe, briefly explain and offer a benign alternative. Be accurate; never claim code was tested unless it was.";
     if (!model) throw new Error("Укажи модель в настройках.");
     if (provider === "anthropic") {
-      const url = (baseUrl || "https://api.anthropic.com/v1").replace(/\\/+$/, "") + "/messages";
+      const url = (baseUrl || "https://api.anthropic.com/v1").replace(/\/+$/, "") + "/messages";
       const response = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
