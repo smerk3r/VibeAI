@@ -6,6 +6,7 @@ on:
     paths:
       - "src/**"
       - "assets/**"
+      - "build/**"
       - "package.json"
       - ".github/workflows/build-windows.yml"
 jobs:
