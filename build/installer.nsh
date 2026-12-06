@@ -1,6 +1,12 @@
 !include "MUI2.nsh"
 !include "nsDialogs.nsh"
 
+!macro customWelcomePage
+  !define MUI_WELCOMEPAGE_TITLE "Добро пожаловать в VibeCode"
+  !define MUI_WELCOMEPAGE_TEXT "VibeCode — твоя AI-студия для разработки. Установи приложение, чтобы начать создавать проекты."
+  !insertmacro MUI_PAGE_WELCOME
+!macroend
+
 !macro customUnWelcomePage
   !define MUI_WELCOMEPAGE_TITLE "Удаление VibeCode"
   !define MUI_WELCOMEPAGE_TEXT "Спасибо, что попробовал VibeCode. Нажми «Далее», чтобы удалить приложение. В конце тебя будет ждать последнее сообщение от нашей команды."
