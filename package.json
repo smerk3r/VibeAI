@@ -33,7 +33,10 @@
       "shortcutName": "VibeCode",
       "uninstallDisplayName": "VibeCode",
       "deleteAppDataOnUninstall": false,
-      "displayLanguageSelector": true
+      "displayLanguageSelector": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "include": "build/installer.nsh"
     }
   }
 }
