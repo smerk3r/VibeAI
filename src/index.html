@@ -53,8 +53,8 @@
       <div class="modal-head"><div><div class="eyebrow">PERSONALIZE YOUR WORKSPACE</div><h2>Настройки VibeCode</h2></div><button class="icon-btn" id="closeSettings">×</button></div>
       <div class="settings-tabs"><button class="tab active" data-tab="ai">AI-провайдер</button><button class="tab" data-tab="appearance">Оформление</button><button class="tab" data-tab="about">О программе</button></div>
       <div class="tab-panel" id="tab-ai">
-        <label>Провайдер<select id="provider"><option value="openai">OpenAI-compatible API</option><option value="ollama">Ollama (локально)</option></select></label>
-        <label>Base URL<input id="baseUrl" placeholder="https://api.openai.com/v1"></label>
+        <label>Провайдер<select id="provider"><option value="openai">ChatGPT / OpenAI-compatible API</option><option value="anthropic">Claude (Anthropic API)</option><option value="ollama">Ollama (локально)</option></select></label>
+        <label>Base URL<input id="baseUrl" placeholder="https://api.openai.com/v1 или https://api.anthropic.com/v1"></label>
         <label>Модель<input id="model" placeholder="Например: gpt-4.1-mini или llama3.2"></label>
         <label>API-ключ<input id="apiKey" type="password" placeholder="Вставь свой ключ (не нужен для Ollama)"></label>
         <p class="settings-note">Ключ сохраняется локально через защищённое хранилище Windows, если оно доступно. Не отправляй его в чаты.</p>
