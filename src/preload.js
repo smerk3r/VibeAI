@@ -6,5 +6,6 @@ contextBridge.exposeInMainWorld("vibe", {
   saveChats: value => ipcRenderer.invoke("chats:save", value),
   pickFiles: () => ipcRenderer.invoke("files:pick"),
   send: value => ipcRenderer.invoke("ai:send", value),
-  uninstall: () => ipcRenderer.invoke("app:uninstall")
+  uninstall: () => ipcRenderer.invoke("app:uninstall"),
+  launchUninstaller: () => ipcRenderer.invoke("app:launchUninstaller")
 });
