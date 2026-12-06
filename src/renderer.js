@@ -10,7 +10,7 @@ function makeId() { return Date.now().toString(36) + Math.random().toString(36).
 function currentChat() { return chats.find(c => c.id === currentId); }
 function applyTheme(theme) { document.body.classList.toggle("light", theme === "light"); settings.theme = theme; $("themeSelect").value = theme; }
 function updateProviderLabel() {
-  const names = { openai: "OpenAI-compatible", ollama: "Ollama Local" };
+  const names = { openai: "ChatGPT / OpenAI", anthropic: "Claude", ollama: "Ollama Local" };
   $("providerLabel").textContent = settings.model ? names[settings.provider] + " · " + settings.model : "AI не настроен";
 }
 function renderHistory() {
@@ -103,7 +103,7 @@ $("newChat").addEventListener("click", newChat);
 $("openSettings").addEventListener("click", openSettings); $("topSettings").addEventListener("click", openSettings);
 $("closeSettings").addEventListener("click", closeSettings);
 $("settingsModal").addEventListener("click", e => { if (e.target === $("settingsModal")) closeSettings(); });
-$("saveSettings").addEventListener("click", async () => {
+$("provider").addEventListener("change", () => {\n  const defaults = { openai: "https://api.openai.com/v1", anthropic: "https://api.anthropic.com/v1", ollama: "http://localhost:11434" };\n  $("baseUrl").value = defaults[$("provider").value] || "";\n});\n$("saveSettings").addEventListener("click", async () => {
   settings.provider = $("provider").value; settings.baseUrl = $("baseUrl").value.trim();
   settings.model = $("model").value.trim(); settings.apiKey = $("apiKey").value;
   const result = await window.vibe.saveSettings(settings);
