@@ -79,6 +79,20 @@ app.whenReady().then(() => {
     const messages = Array.isArray(payload.messages) ? payload.messages : [];
     const system = "You are VibeCode, a careful coding assistant. Help with legitimate programming, debugging, learning, app development, and defensive security. Do not provide malware, credential theft, destructive code, stealth/evasion, or cheating tools for online games. When a request is unsafe, briefly explain and offer a benign alternative. Be accurate; never claim code was tested unless it was.";
     if (!model) throw new Error("Укажи модель в настройках.");
+    if (provider === "anthropic") {
+      const url = (baseUrl || "https://api.anthropic.com/v1").replace(/\\/+$/, "") + "/messages";
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
+        body: JSON.stringify({
+          model, max_tokens: 4096, system,
+          messages: messages.map(m => ({ role: m.role, content: m.content }))
+        })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error?.message || "Ошибка Claude API: " + response.status);
+      return { content: (data.content || []).filter(block => block.type === "text").map(block => block.text).join("\\n") || "Модель вернула пустой ответ." };
+    }
     if (provider === "ollama") {
       const url = (baseUrl || "http://localhost:11434") + "/api/chat";
       const response = await fetch(url, {
