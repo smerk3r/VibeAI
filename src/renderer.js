@@ -118,7 +118,12 @@ $("prompt").addEventListener("input", e => { e.target.style.height = "auto"; e.t
 $("attachBtn").addEventListener("click", async () => { const picked = await window.vibe.pickFiles(); attachments.push(...picked); renderAttachments(); });
 document.querySelectorAll(".suggestion").forEach(btn => btn.addEventListener("click", () => sendMessage(btn.dataset.prompt)));
 $("clearChats").addEventListener("click", async () => { chats = []; currentId = null; await persist(); renderMessages(); toast("История очищена"); });
-$("uninstallBtn").addEventListener("click", async () => { toast("Открой удаление через Windows «Программы и компоненты»"); await window.vibe.uninstall(); });
+$("uninstallBtn").addEventListener("click", async () => {
+  const confirmed = await window.vibe.uninstall();
+  if (!confirmed) return;
+  $("goodbyeOverlay").hidden = false;
+  setTimeout(async () => { try { await window.vibe.launchUninstaller(); } catch (e) { $("goodbyeOverlay").hidden = true; toast("Не удалось открыть деинсталлятор: " + e.message); } }, 3300);
+});
 (async function init() {
   try { settings = { ...settings, ...(await window.vibe.loadSettings()) }; chats = await window.vibe.loadChats(); }
   catch (e) { toast("Не удалось загрузить локальные настройки"); }
