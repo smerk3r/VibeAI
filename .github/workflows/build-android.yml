@@ -1,4 +1,4 @@
-name: Build VibeCode Android APK
+name: Build VibeAI Android APK
 
 on:
   workflow_dispatch:
@@ -34,19 +34,23 @@ jobs:
           node-version: "22"
       - name: Install mobile dependencies
         working-directory: mobile
-        run: npm install
+        run: |
+          npm install
+          npx expo install --fix
       - name: Generate Android project
         working-directory: mobile
-        run: npx expo prebuild --platform android --non-interactive
+        env:
+          CI: "1"
+        run: npx expo prebuild --platform android --clean
       - name: Build release APK
         working-directory: mobile
         run: |
           chmod +x android/gradlew
           cd android
-          ./gradlew assembleRelease
+          ./gradlew assembleRelease --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: VibeCode-Android-APK
+          name: VibeAI-Android-APK
           path: mobile/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
