@@ -33,7 +33,7 @@ npm run dist:win
 
 The installer is written to `dist/`. GitHub Actions also builds it on pushes to `main`; download the generated `VibeCode-Windows-Setup` artifact from the Actions run.
 
-## AI provider setup
+## Android mobile app\n\nThe React Native companion app is in `mobile/`. Run `cd mobile && npm install && npx expo start` for development. GitHub Actions builds a release APK; download the `VibeCode-Android-APK` artifact from the Actions run.\n\n## AI provider setup
 Open **Settings** in VibeCode. Choose an OpenAI-compatible provider and enter its base URL, model, and API key, or choose Ollama and enter the local Ollama URL and model. API keys are stored using Electron's OS-backed `safeStorage` when available. No provider credentials are included in this repository.
 
 ## License
