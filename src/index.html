@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src https: http://localhost:* http://127.0.0.1:*">
-  <title>VibeCode</title>
+  <title>VibeAI</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <div class="brand"><div class="brand-mark">V<span>&lt;/&gt;</span></div><div><b>VibeCode</b><small>AI CODING STUDIO</small></div></div>
+      <div class="brand"><div class="brand-mark">V<span>&lt;/&gt;</span></div><div><b>VibeAI</b><small>AI CODING STUDIO</small></div></div>
       <button class="new-chat" id="newChat"><span>＋</span> Новый чат</button>
       <div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
       <button class="side-link active"><span>⌘</span> Ассистент</button>
@@ -18,12 +19,12 @@
       <div class="history-head"><span>ПОСЛЕДНИЕ ЧАТЫ</span><button id="clearChats" title="Очистить историю">···</button></div>
       <div id="chatHistory" class="chat-history"></div>
       <div class="sidebar-bottom">
-        <div class="user-chip"><div class="avatar">V</div><div><b>VibeCode User</b><small>Локальный профиль</small></div><span class="online-dot"></span></div>
-        <button class="side-link uninstall-link" id="uninstallBtn"><span>↗</span> Удалить VibeCode</button>
+        <div class="user-chip"><div class="avatar">V</div><div><b>VibeAI User</b><small>Локальный профиль</small></div><span class="online-dot"></span></div>
+        <button class="side-link uninstall-link" id="uninstallBtn"><span>↗</span> Удалить VibeAI</button>
       </div>
     </aside>
     <main class="main">
-      <header class="topbar"><div class="breadcrumb">VibeCode <span>/</span> <b>Ассистент</b></div><div class="top-actions"><span class="provider-pill"><i></i><span id="providerLabel">AI не настроен</span></span><button class="icon-btn" id="themeToggle" title="Сменить тему">◐</button><button class="settings-btn" id="topSettings">Настройки</button></div></header>
+      <header class="topbar"><div class="breadcrumb">VibeAI <span>/</span> <b>Ассистент</b></div><div class="top-actions"><span class="provider-pill"><i></i><span id="providerLabel">AI не настроен</span></span><button class="icon-btn" id="themeToggle" title="Сменить тему">◐</button><button class="settings-btn" id="topSettings">Настройки</button></div></header>
       <section class="workspace" id="workspace">
         <div class="welcome" id="welcome">
           <div class="welcome-orb"><div class="orb-core">V</div><span class="orb-ring ring-one"></span><span class="orb-ring ring-two"></span></div>
@@ -41,16 +42,16 @@
       <footer class="composer-wrap">
         <div class="attached-files" id="attachedFiles"></div>
         <div class="composer">
-          <textarea id="prompt" rows="1" placeholder="Спроси VibeCode о коде, проекте или идее..."></textarea>
+          <textarea id="prompt" rows="1" placeholder="Спроси VibeAI о коде, проекте или идее..."></textarea>
           <div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" title="Добавить файлы">＋ <span>Файлы</span></button><span class="hint">Enter — отправить · Shift + Enter — новая строка</span></div><button class="send-btn" id="sendBtn" title="Отправить">↑</button></div>
         </div>
-        <div class="disclaimer">VibeCode может ошибаться. Проверяй важный код перед использованием.</div>
+        <div class="disclaimer">VibeAI может ошибаться. Проверяй важный код перед использованием.</div>
       </footer>
     </main>
   </div>
   <div class="modal-backdrop" id="settingsModal" hidden>
     <section class="settings-modal">
-      <div class="modal-head"><div><div class="eyebrow">PERSONALIZE YOUR WORKSPACE</div><h2>Настройки VibeCode</h2></div><button class="icon-btn" id="closeSettings">×</button></div>
+      <div class="modal-head"><div><div class="eyebrow">PERSONALIZE YOUR WORKSPACE</div><h2>Настройки VibeAI</h2></div><button class="icon-btn" id="closeSettings">×</button></div>
       <div class="settings-tabs"><button class="tab active" data-tab="ai">AI-провайдер</button><button class="tab" data-tab="appearance">Оформление</button><button class="tab" data-tab="about">О программе</button></div>
       <div class="tab-panel" id="tab-ai">
         <label>Провайдер<select id="provider"><option value="openai">ChatGPT / OpenAI-compatible API</option><option value="anthropic">Claude (Anthropic API)</option><option value="ollama">Ollama (локально)</option></select></label>
@@ -61,12 +62,12 @@
         <button class="primary-btn" id="saveSettings">Сохранить настройки</button><span class="save-status" id="saveStatus"></span>
       </div>
       <div class="tab-panel" id="tab-appearance" hidden><label>Тема<select id="themeSelect"><option value="dark">Тёмная</option><option value="light">Светлая</option></select></label><p class="settings-note">Настройки темы сохраняются на этом компьютере.</p><button class="primary-btn" id="saveTheme">Применить тему</button></div>
-      <div class="tab-panel" id="tab-about" hidden><div class="about-brand">V<span>&lt;/&gt;</span></div><h3>VibeCode 1.0.0</h3><p class="settings-note">AI Coding Studio для Windows.<br>Создано для обучения и разработки.</p><p class="settings-note">GitHub: smerk3r/VibeAI</p></div>
+      <div class="tab-panel" id="tab-about" hidden><div class="about-brand">V<span>&lt;/&gt;</span></div><h3>VibeAI 1.0.0</h3><p class="settings-note">AI Coding Studio для Windows.<br>Создано для обучения и разработки.</p><p class="settings-note">GitHub: smerk3r/VibeAI</p></div>
     </section>
   </div>
   <div class="toast" id="toast"></div>
   <div class="goodbye-overlay" id="goodbyeOverlay" hidden>
-    <div class="goodbye-card"><div class="goodbye-logo">V<span>&lt;/&gt;</span></div><div class="goodbye-sparkles">✦　✧　✦</div><h2>Спасибо, что был с нами!</h2><p>Спасибо, что скачал VibeCode.<br>Увидимся в следующем проекте.</p><div class="goodbye-progress"><i></i></div><small>Завершаем работу VibeCode…</small></div>
+    <div class="goodbye-card"><div class="goodbye-logo">V<span>&lt;/&gt;</span></div><div class="goodbye-sparkles">✦　✧　✦</div><h2>Спасибо, что был с нами!</h2><p>Спасибо, что скачал VibeAI.<br>Увидимся в следующем проекте.</p><div class="goodbye-progress"><i></i></div><small>Завершаем работу VibeAI…</small></div>
   </div>
   <script src="renderer.js"></script>
 </body>
