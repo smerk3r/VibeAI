@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "VibeCode",
+    "slug": "vibecode-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "ru.vibe.vibecode",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#100d19"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "ru.vibe.vibecode"
+    }
+  }
+}
