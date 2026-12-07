@@ -1,28 +1,31 @@
 {
-  "name": "vibecode",
+  "name": "vibeai",
   "version": "1.0.0",
-  "description": "VibeCode - AI coding studio for Windows",
+  "description": "VibeAI - AI coding studio for Windows",
   "main": "src/main.js",
   "author": "smerk3r",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win nsis",
+    "icon:build": "node scripts/make-icon.js",
+    "dist:win": "npm run icon:build && electron-builder --win nsis",
     "dist:dir": "electron-builder --dir"
   },
   "devDependencies": {
     "electron": "^35.1.5",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "sharp": "^0.33.5",
+    "png-to-ico": "^2.1.8"
   },
   "build": {
     "appId": "ru.vibe.vibecode",
-    "productName": "VibeCode",
+    "productName": "VibeAI",
     "directories": { "output": "dist", "buildResources": "assets" },
     "files": ["src/**/*", "package.json"],
     "win": {
       "target": ["nsis"],
       "icon": "assets/icon.ico",
-      "artifactName": "VibeCode-Setup-${version}.${ext}"
+      "artifactName": "VibeAI-Setup-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -30,8 +33,8 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "VibeCode",
-      "uninstallDisplayName": "VibeCode",
+      "shortcutName": "VibeAI",
+      "uninstallDisplayName": "VibeAI",
       "deleteAppDataOnUninstall": false,
       "displayLanguageSelector": true,
       "installerIcon": "assets/icon.ico",
