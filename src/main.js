@@ -96,7 +96,7 @@ app.whenReady().then(() => {
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error?.message || "Ошибка Claude API: " + response.status);
-      return { content: (data.content || []).filter(block => block.type === "text").map(block => block.text).join("\n") || "Модель вернула пустой ответ." };
+      return { content: ensureHeart((data.content || []).filter(block => block.type === "text").map(block => block.text).join("\n") || "Модель вернула пустой ответ.") };
     }
     if (provider === "ollama") {
       const url = (baseUrl || "http://localhost:11434") + "/api/chat";
