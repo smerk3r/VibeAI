@@ -35,7 +35,12 @@ async function saveSettings(settings) {
   return { saved: true, encrypted: Boolean(key && safeStorage.isEncryptionAvailable()) };
 }
 
-function ensureHeart(value) {\n  const text = String(value || "").trim();\n  return text.endsWith("<3") ? text : text + "\\n\\n<3";\n}\n\nfunction createWindow() {
+function ensureHeart(value) {
+  const text = String(value || "").trim();
+  return text.endsWith("<3") ? text : text + "\n\n<3";
+}
+
+function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1440, height: 920, minWidth: 980, minHeight: 650,
     backgroundColor: "#0c0b12",
