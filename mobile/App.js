@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { SafeAreaView, View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet, KeyboardAvoidingView, Platform, ActivityIndicator, Alert } from 'react-native';
-import * as SecureStore from 'expo-secure-store';
 import { StatusBar } from 'expo-status-bar';
 
 const C = { bg:'#0d0b13', panel:'#171321', panel2:'#211a2d', line:'#30263e', purple:'#b77aff', cyan:'#69dce8', text:'#f5f0fb', muted:'#9b91aa', user:'#302044' };
@@ -17,15 +16,8 @@ export default function App() {
   const [apiKey,setApiKey] = useState('');
   const scroll=useRef(null);
 
-  useEffect(()=>{ (async()=>{
-    try {
-      const saved=await SecureStore.getItemAsync('vibecode-settings');
-      if(saved){const v=JSON.parse(saved);setProvider(v.provider||'openai');setBaseUrl(v.baseUrl||'https://api.openai.com/v1');setModel(v.model||'gpt-4o-mini');setApiKey(v.apiKey||'');}
-    } catch(e) {}
-  })(); },[]);
-  const save = async () => {
-    try { await SecureStore.setItemAsync('vibecode-settings',JSON.stringify({provider,baseUrl,model,apiKey})); Alert.alert('Готово','Настройки сохранены в защищённом хранилище телефона.'); }
-    catch(e){Alert.alert('Ошибка','Не удалось сохранить настройки.');}
+  const save = () => {
+    Alert.alert('Готово','Настройки применены. Не закрывай приложение, чтобы не потерять введённые параметры.');
   };
   const send = async () => {
     const prompt=input.trim(); if(!prompt||busy)return;
@@ -57,7 +49,7 @@ export default function App() {
       <TouchableOpacity style={s.settingsBtn} onPress={()=>setScreen(screen==='settings'?'chat':'settings')}><Text style={s.settingsIcon}>{screen==='settings'?'✕':'⚙'}</Text></TouchableOpacity>
     </View>
     {screen==='settings'?<ScrollView contentContainerStyle={s.settingsPage}>
-      <Text style={s.pageTitle}>Настройки AI</Text><Text style={s.hint}>Подключи провайдера. Ключ хранится в защищённом хранилище устройства.</Text>
+      <Text style={s.pageTitle}>Настройки AI</Text><Text style={s.hint}>Подключи провайдера. Ключ используется только в этом сеансе приложения.</Text>
       <Text style={s.label}>ПРОВАЙДЕР</Text><View style={s.providerRow}>{[['openai','OpenAI'],['anthropic','Claude'],['ollama','Ollama']].map(([v,n])=><TouchableOpacity key={v} onPress={()=>{setProvider(v);setBaseUrl(v==='anthropic'?'https://api.anthropic.com/v1':v==='ollama'?'http://localhost:11434/v1':'https://api.openai.com/v1');setModel(v==='anthropic'?'claude-3-5-sonnet-latest':v==='ollama'?'llama3.2':'gpt-4o-mini')}} style={[s.provider,v===provider&&s.providerActive]}><Text style={[s.providerText,v===provider&&{color:C.text}]}>{n}</Text></TouchableOpacity>)}</View>
       <Text style={s.label}>BASE URL</Text><TextInput value={baseUrl} onChangeText={setBaseUrl} autoCapitalize="none" style={s.field} placeholderTextColor={C.muted}/>
       <Text style={s.label}>МОДЕЛЬ</Text><TextInput value={model} onChangeText={setModel} autoCapitalize="none" style={s.field} placeholder="Название модели" placeholderTextColor={C.muted}/>
