@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-let settings = { provider: "openai", baseUrl: "https://api.openai.com/v1", model: "", apiKey: "", theme: "dark" };
+let settings = { provider: "openai", baseUrl: "https://api.openai.com/v1", model: "gpt-4o-mini", apiKey: "", theme: "dark" };
 let chats = [], currentId = null, attachments = [], busy = false;
 
 function toast(message) {
@@ -10,7 +10,7 @@ function makeId() { return Date.now().toString(36) + Math.random().toString(36).
 function currentChat() { return chats.find(c => c.id === currentId); }
 function applyTheme(theme) { document.body.classList.toggle("light", theme === "light"); settings.theme = theme; $("themeSelect").value = theme; }
 function updateProviderLabel() {
-  const names = { openai: "ChatGPT / OpenAI", anthropic: "Claude", ollama: "Ollama Local" };
+  const names = { openai: "Мика · OpenAI", anthropic: "Мика · Claude", ollama: "Мика · Ollama" };
   $("providerLabel").textContent = settings.model ? names[settings.provider] + " · " + settings.model : "AI не настроен";
 }
 function renderHistory() {
@@ -46,7 +46,7 @@ function renderMessages() {
     const row = document.createElement("article"); row.className = "message " + msg.role;
     const avatar = document.createElement("div"); avatar.className = "msg-avatar"; avatar.textContent = msg.role === "user" ? "Я" : "V";
     const body = document.createElement("div"); body.className = "msg-body";
-    const name = document.createElement("div"); name.className = "msg-name"; name.textContent = msg.role === "user" ? "Вы" : "VibeCode";
+    const name = document.createElement("div"); name.className = "msg-name"; name.textContent = msg.role === "user" ? "Вы" : "Мика · VibeAI";
     body.append(name); appendContent(body, msg.content); row.append(avatar, body); root.append(row);
   });
   $("workspace").scrollTop = $("workspace").scrollHeight;
@@ -68,7 +68,7 @@ async function sendMessage(text) {
   busy = true; $("sendBtn").disabled = true; $("sendBtn").textContent = "…";
   const waiting = document.createElement("article"); waiting.className = "message"; waiting.id = "waiting";
   const av = document.createElement("div"); av.className = "msg-avatar"; av.textContent = "V";
-  const body = document.createElement("div"); body.className = "msg-body"; body.innerHTML = '<div class="msg-name">VibeCode</div><div class="msg-content">Думаю над ответом…</div>';
+  const body = document.createElement("div"); body.className = "msg-body"; body.innerHTML = '<div class="msg-name">Мика · VibeAI</div><div class="msg-content">Думаю над ответом…</div>';
   waiting.append(av, body); $("messages").append(waiting);
   try {
     const result = await window.vibe.send({ ...settings, messages: apiMessages });
@@ -132,5 +132,5 @@ $("uninstallBtn").addEventListener("click", async () => {
   try { settings = { ...settings, ...(await window.vibe.loadSettings()) }; chats = await window.vibe.loadChats(); }
   catch (e) { toast("Не удалось загрузить локальные настройки"); }
   applyTheme(settings.theme || "dark"); updateProviderLabel(); renderHistory();
-  if (chats.length) { currentId = chats[chats.length - 1].id; renderMessages(); }
+  if (!settings.model && settings.provider === "openai") settings.model = "gpt-4o-mini";\n  if (chats.length) { currentId = chats[chats.length - 1].id; renderMessages(); }
 })();
