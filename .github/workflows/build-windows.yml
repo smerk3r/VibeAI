@@ -1,4 +1,4 @@
-name: Build VibeCode for Windows
+name: Build VibeAI for Windows
 on:
   workflow_dispatch:
   push:
@@ -6,6 +6,7 @@ on:
     paths:
       - "src/**"
       - "assets/**"
+      - "scripts/**"
       - "build/**"
       - "package.json"
       - ".github/workflows/build-windows.yml"
@@ -26,6 +27,6 @@ jobs:
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
-          name: VibeCode-Windows-Setup
+          name: VibeAI-Windows-Setup
           path: dist/*.exe
           if-no-files-found: error
