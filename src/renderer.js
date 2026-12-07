@@ -44,7 +44,7 @@ function renderMessages() {
   if (!chat) return;
   chat.messages.forEach(msg => {
     const row = document.createElement("article"); row.className = "message " + msg.role;
-    const avatar = document.createElement("div"); avatar.className = "msg-avatar"; avatar.textContent = msg.role === "user" ? "Я" : "V";
+    const avatar = document.createElement("div"); avatar.className = "msg-avatar"; avatar.textContent = msg.role === "user" ? "Я" : "M";
     const body = document.createElement("div"); body.className = "msg-body";
     const name = document.createElement("div"); name.className = "msg-name"; name.textContent = msg.role === "user" ? "Вы" : "Мика · VibeAI";
     body.append(name); appendContent(body, msg.content); row.append(avatar, body); root.append(row);
@@ -67,7 +67,7 @@ async function sendMessage(text) {
   attachments = []; renderAttachments(); $("prompt").value = ""; renderMessages(); await persist();
   busy = true; $("sendBtn").disabled = true; $("sendBtn").textContent = "…";
   const waiting = document.createElement("article"); waiting.className = "message"; waiting.id = "waiting";
-  const av = document.createElement("div"); av.className = "msg-avatar"; av.textContent = "V";
+  const av = document.createElement("div"); av.className = "msg-avatar"; av.textContent = "M";
   const body = document.createElement("div"); body.className = "msg-body"; body.innerHTML = '<div class="msg-name">Мика · VibeAI</div><div class="msg-content">Думаю над ответом…</div>';
   waiting.append(av, body); $("messages").append(waiting);
   try {
