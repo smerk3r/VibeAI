@@ -1,7 +1,7 @@
 {
   "name": "vibeai",
   "version": "1.0.0",
-  "description": "VibeAI - AI coding studio for Windows",
+  "description": "VibeAI - AI coding studio for Windows and Linux",
   "main": "src/main.js",
   "author": "smerk3r",
   "license": "MIT",
@@ -9,7 +9,8 @@
     "start": "electron .",
     "icon:build": "node scripts/make-icon.js",
     "dist:win": "npm run icon:build && electron-builder --win nsis --publish never",
-    "dist:dir": "electron-builder --dir"
+    "dist:dir": "electron-builder --dir",
+    "dist:linux": "npm run icon:build && electron-builder --linux AppImage deb --publish never"
   },
   "devDependencies": {
     "electron": "^35.1.5",
@@ -48,6 +49,14 @@
       "installerIcon": "assets/icon.ico",
       "uninstallerIcon": "assets/icon.ico",
       "include": "build/installer.nsh"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Development",
+      "artifactName": "VibeAI-${version}-${arch}.${ext}"
     }
   }
 }
