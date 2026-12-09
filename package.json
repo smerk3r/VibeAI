@@ -1,6 +1,6 @@
 {
   "name": "vibeai",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "VibeAI - AI coding studio for Windows and Linux",
   "main": "src/main.js",
   "author": "smerk3r",
